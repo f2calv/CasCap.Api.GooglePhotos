@@ -27,7 +27,7 @@ public abstract class TestBase(ITestOutputHelper output) : IDisposable
             "Set GOOGLE_PHOTOS_RUN_LIVE_TESTS=true to run against a live Google Photos account.");
 
         var configuration = new ConfigurationManager();
-        configuration.AddStandardConfiguration("Test", typeof(TestBase).Assembly);
+        configuration.AddStandardConfiguration("Tests", typeof(TestBase).Assembly);
 
         var services = new ServiceCollection()
             .AddSingleton<IConfiguration>(configuration)
