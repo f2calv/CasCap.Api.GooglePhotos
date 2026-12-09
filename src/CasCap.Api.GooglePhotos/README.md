@@ -12,7 +12,7 @@ It cannot enumerate or back up a user's whole library, and Google withdrew Libra
 Use the Picker API when a user must interactively choose existing photos and videos, one session at
 a time. These are Google service restrictions, not limitations that a different client can bypass.
 Verified against [Google's API update](https://developers.google.com/photos/support/updates) on
-**20 October 2026**.
+**9 December 2026**. This verifies the documentation, not live API or account access.
 
 ## Installation
 
@@ -216,6 +216,8 @@ graph LR
 ```
 
 The blue node is this package; green nodes are external packages.
+
+The Release dependency graph uses CasCap.Common.Net 5.3.0 for both target frameworks.
 
 | Package | Purpose |
 | --- | --- |

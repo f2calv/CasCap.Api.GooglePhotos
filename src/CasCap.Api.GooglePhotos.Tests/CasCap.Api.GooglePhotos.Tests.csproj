@@ -29,11 +29,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="appsettings.json;appsettings.Test.json;appsettings.Local.json;appsettings.Local.Test.json;appsettings.Tests.Local.json" />
+    <None Remove="appsettings.json;appsettings.Tests.json;appsettings.Local.json;appsettings.Local.Tests.json;appsettings.Tests.Local.json" />
     <Content Include="appsettings.json" CopyToOutputDirectory="Always" />
-    <Content Include="appsettings.Test.json" CopyToOutputDirectory="Always" Condition="Exists('appsettings.Test.json')" />
+    <Content Include="appsettings.Tests.json" CopyToOutputDirectory="Always" Condition="Exists('appsettings.Tests.json')" />
     <Content Include="appsettings.Local.json" CopyToOutputDirectory="Always" Condition="Exists('appsettings.Local.json')" CopyToPublishDirectory="Never" Pack="false" />
-    <Content Include="appsettings.Local.Test.json" CopyToOutputDirectory="Always" Condition="Exists('appsettings.Local.Test.json')" CopyToPublishDirectory="Never" Pack="false" />
+    <Content Include="appsettings.Local.Tests.json" CopyToOutputDirectory="Always" Condition="Exists('appsettings.Local.Tests.json')" CopyToPublishDirectory="Never" Pack="false" />
     <Content Include="appsettings.Tests.Local.json" CopyToOutputDirectory="Always" Condition="Exists('appsettings.Tests.Local.json')" CopyToPublishDirectory="Never" Pack="false" />
   </ItemGroup>
 

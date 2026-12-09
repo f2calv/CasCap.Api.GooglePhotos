@@ -13,6 +13,7 @@ Google Photos library.
 
 Release consumes published shared dependencies. Debug additionally requires an adjacent
 [CasCap.Common checkout](https://github.com/f2calv/CasCap.Common).
+Both configurations use the local-overlay helper from CasCap.Common.Configuration 5.3.0.
 
 ## Configuration Examples
 
@@ -29,8 +30,12 @@ dotnet user-secrets set "Sample:MediaPath" "C:\media\photo.jpg" --project .\samp
 do not put credentials in tracked settings or launch profiles. The sample's Development launch
 profile enables the host's User Secrets provider.
 
-The host loads JSON configuration, Development user secrets, environment variables and command-line
-configuration in its standard order. Environment variables override user secrets, for example
+The host loads base/environment JSON, optional `appsettings.Local.json`,
+`appsettings.Local.{Environment}.json` and `appsettings.Tests.Local.json`, Development User Secrets,
+environment variables and command-line configuration, in ascending priority. Local files use the
+host's content root, the same directory as its default JSON settings. They are gitignored and must
+not be published or packaged. User Secrets override duplicate local values.
+Environment variables override User Secrets, for example
 `CasCap__GooglePhotosOptions__ClientId` or `Sample__MediaPath`.
 
 The [package configuration examples](../../src/CasCap.Api.GooglePhotos/README.md#configuration-examples)
@@ -40,7 +45,7 @@ Secrets store, so changing credentials for either affects both.
 ## Run
 
 ```powershell
-dotnet run --project .\samples\CasCap.Api.GooglePhotos.GenericHost.SampleApp --configuration Release
+dotnet run --project .\samples\CasCap.Api.GooglePhotos.GenericHost.SampleApp --configuration Debug
 ```
 
 Initial authentication opens a browser. The worker creates remote media and an album and does not

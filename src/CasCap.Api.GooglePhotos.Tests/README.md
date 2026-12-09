@@ -16,11 +16,11 @@ Counts are based on source declarations and expanded `InlineData` rows, not a te
 | `GooglePhotosWriteRateLimitingHandlerTests` | 5 | 11 | `RateLimiting` | Write permits, bypasses and cancellation |
 | `ModelSerializationTests` | 3 | 3 | `Serialization` | Google JSON wire-name mappings |
 | `ServiceCollectionExtensionsTests` | 11 | 13 | `Registration` | Options copying, validation and client registration |
-| `GooglePhotosIntegrationTests` | 9 | 12 | `Integration` | Credentialed Library operations and Picker session lifecycle |
+| `GooglePhotosIntegrationTests` | 9 | 12 | `Integration`, `Live` | Credentialed Library operations and Picker session lifecycle |
 | **Total** | **72** | **104** | | |
 
 The credential-free unit subset contains **63 methods / 92 cases**. Integration contains
-**9 methods / 12 cases**. Those seven `Category` values are all category traits.
+**9 methods / 12 cases**. Those eight `Category` values are all category traits.
 `UploadMedia` additionally has `Type=GooglePhotosService`; `PickerSessionLifecycle` has
 `Type=GooglePhotosPickerService`.
 
@@ -33,10 +33,11 @@ test HTTP fakes. These inventories do not establish live API availability or gra
 | Declaration | Count | Condition/reason |
 | --- | ---: | --- |
 | `DoLogin` / `SkipIfCIBuildFact` | 1 method / 1 case | Conditional CI-build skip for browser-based local authentication |
+| `GooglePhotosIntegrationTests` | 9 methods / 12 cases | Skips before configuration and client construction unless `GOOGLE_PHOTOS_RUN_LIVE_TESTS=true`; overlaps the CI skip above |
 | Unconditional skips | 0 | None declared |
 
-Other integration tests are not automatically skipped for missing credentials. Excluding
-`Category=Integration` is a selection filter, not a declared skip.
+Live tests skip before loading configuration unless `GOOGLE_PHOTOS_RUN_LIVE_TESTS=true`.
+Set it only for an approved test account with the required credentials.
 
 ## Prerequisites and Authentication
 
@@ -45,12 +46,12 @@ requires an adjacent [CasCap.Common checkout](https://github.com/f2calv/CasCap.C
 
 Integration configuration loads, in order:
 
-1. Required `appsettings.json` and optional `appsettings.Test.json`.
-2. Optional `appsettings.Local.json`, `appsettings.Local.Test.json` and `appsettings.Tests.Local.json`.
+1. Required `appsettings.json` and optional `appsettings.Tests.json`.
+2. Optional `appsettings.Local.json`, `appsettings.Local.Tests.json` and `appsettings.Tests.Local.json`.
 3. The test project's .NET User Secrets.
 4. Environment variables.
 
-The shared configuration loader selects the `Test` environment; the Test file may be absent when
+The shared configuration loader selects the `Tests` environment; the Tests file may be absent when
 another provider supplies the required values.
 
 Configure `CasCap:GooglePhotosOptions:User`, `ClientId` and `ClientSecret` privately. The tracked
@@ -72,7 +73,7 @@ different accounts. Keep cached OAuth grants and credentials out of source contr
 Run only after explicit approval. From the repository root, the credential-free selection is:
 
 ```powershell
-dotnet test --project .\src\CasCap.Api.GooglePhotos.Tests\CasCap.Api.GooglePhotos.Tests.csproj --configuration Release --filter-not-trait Category=Integration
+dotnet test --project .\src\CasCap.Api.GooglePhotos.Tests\CasCap.Api.GooglePhotos.Tests.csproj --configuration Release --filter-not-trait Category=Live
 ```
 
 Remove the filter only for an explicitly approved integration run with the prerequisites above.

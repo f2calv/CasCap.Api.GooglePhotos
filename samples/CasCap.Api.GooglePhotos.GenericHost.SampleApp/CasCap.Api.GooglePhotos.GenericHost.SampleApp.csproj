@@ -9,6 +9,13 @@
     <ProjectReference Include="..\..\src\CasCap.Api.GooglePhotos\CasCap.Api.GooglePhotos.csproj" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(Configuration)'=='Debug'">
+    <ProjectReference Include="..\..\..\CasCap.Common\src\CasCap.Common.Configuration\CasCap.Common.Configuration.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Configuration)'=='Release'">
+    <PackageReference Include="CasCap.Common.Configuration" />
+  </ItemGroup>
+
   <ItemGroup>
     <None Update="appsettings*.json" CopyToOutputDirectory="Always" />
     <None Update="appsettings.Local*.json;appsettings.*.Local.json" CopyToOutputDirectory="Always" CopyToPublishDirectory="Never" Pack="false" />
