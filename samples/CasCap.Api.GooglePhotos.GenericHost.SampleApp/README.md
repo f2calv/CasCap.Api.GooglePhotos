@@ -13,8 +13,7 @@ Google Photos library.
 
 Release consumes published shared dependencies. Debug additionally requires an adjacent
 [CasCap.Common checkout](https://github.com/f2calv/CasCap.Common).
-The current local-overlay helper is available through that Debug source reference; Release requires
-the next shared configuration package containing `AddLocalConfiguration` and an updated package pin.
+Both configurations use the local-overlay helper from CasCap.Common.Configuration 5.3.0.
 
 ## Configuration Examples
 

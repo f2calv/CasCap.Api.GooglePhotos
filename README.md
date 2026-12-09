@@ -30,7 +30,7 @@ Google fundamentally reduced what any third-party application can do with a user
 
 Applications that previously listed a user's complete library must migrate that workflow to the Picker API. See [Google's API update](https://developers.google.com/photos/support/updates) and issue [#208](https://github.com/f2calv/CasCap.Api.GooglePhotos/issues/208).
 
-API access and authorization guidance checked against Google's documentation on **20 October 2026**.
+API access and media-access guidance checked against Google's documentation on **9 December 2026**.
 This is a documentation verification date, not a live-service test result.
 
 The [`googlephotos` CLI](https://github.com/f2calv/CasCap.GooglePhotosCli) built on this library is constrained in exactly the same way.
@@ -286,6 +286,8 @@ dotnet test --project .\src\CasCap.Api.GooglePhotos.Tests\CasCap.Api.GooglePhoto
 ```
 
 Debug builds use an adjacent [CasCap.Common checkout](https://github.com/f2calv/CasCap.Common).
+Release pins the published CasCap.Common 5.3.0 packages, including the Generic Host sample's
+local-configuration helper.
 Restore with the intended configuration so Release consumes NuGet packages rather than Debug
 project-reference assets. See the [test prerequisites](src/CasCap.Api.GooglePhotos.Tests/README.md)
 before running credentialed cases; they can create or change remote content.

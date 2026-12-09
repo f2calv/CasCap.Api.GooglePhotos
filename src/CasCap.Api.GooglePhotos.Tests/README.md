@@ -16,11 +16,11 @@ Counts are based on source declarations and expanded `InlineData` rows, not a te
 | `GooglePhotosWriteRateLimitingHandlerTests` | 5 | 11 | `RateLimiting` | Write permits, bypasses and cancellation |
 | `ModelSerializationTests` | 3 | 3 | `Serialization` | Google JSON wire-name mappings |
 | `ServiceCollectionExtensionsTests` | 11 | 13 | `Registration` | Options copying, validation and client registration |
-| `GooglePhotosIntegrationTests` | 9 | 12 | `Integration` | Credentialed Library operations and Picker session lifecycle |
+| `GooglePhotosIntegrationTests` | 9 | 12 | `Integration`, `Live` | Credentialed Library operations and Picker session lifecycle |
 | **Total** | **72** | **104** | | |
 
 The credential-free unit subset contains **63 methods / 92 cases**. Integration contains
-**9 methods / 12 cases**. Those seven `Category` values are all category traits.
+**9 methods / 12 cases**. Those eight `Category` values are all category traits.
 `UploadMedia` additionally has `Type=GooglePhotosService`; `PickerSessionLifecycle` has
 `Type=GooglePhotosPickerService`.
 
@@ -33,6 +33,7 @@ test HTTP fakes. These inventories do not establish live API availability or gra
 | Declaration | Count | Condition/reason |
 | --- | ---: | --- |
 | `DoLogin` / `SkipIfCIBuildFact` | 1 method / 1 case | Conditional CI-build skip for browser-based local authentication |
+| `GooglePhotosIntegrationTests` | 9 methods / 12 cases | Skips before configuration and client construction unless `GOOGLE_PHOTOS_RUN_LIVE_TESTS=true`; overlaps the CI skip above |
 | Unconditional skips | 0 | None declared |
 
 Live tests skip before loading configuration unless `GOOGLE_PHOTOS_RUN_LIVE_TESTS=true`.
